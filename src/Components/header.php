@@ -1,12 +1,15 @@
 <?php
-// Paramètre attendu : $current = nom du fichier de la page courante (ex. 'index.php')
+// Paramètre attendu : $current = fichier de la page courante (ex. 'index.php')
 $current = $current ?? '';
 
+// Page affichée, pour revenir dessus après un changement de langue
+$page = basename($_SERVER['PHP_SELF']);
+
 $links = [
-    'index.php'     => 'Accueil',
-    'catalogue.php' => 'Métiers',
-    'quiz.php'      => 'Quiz',
-    'a-propos.php'  => 'À propos',
+    'index.php'     => 'nav.home',
+    'catalogue.php' => 'nav.jobs',
+    'quiz.php'      => 'nav.quiz',
+    'a-propos.php'  => 'nav.about',
 ];
 ?>
 <header class="nav">
@@ -14,16 +17,24 @@ $links = [
         <a class="logo" href="index.php"><i>◆</i>FYNJ</a>
         <nav aria-label="Navigation principale">
             <ul>
-                <?php foreach ($links as $file => $label) { ?>
+                <?php foreach ($links as $file => $key) { ?>
                     <li>
-                        <a href="<?= $file ?>" <?= $current === $file ? 'aria-current="page"' : '' ?>><?= $label ?></a>
+                        <a href="<?= $file ?>" <?= $current === $file ? 'aria-current="page"' : '' ?>><?= htmlspecialchars(t($key)) ?></a>
                     </li>
                 <?php } ?>
             </ul>
         </nav>
         <div class="actions">
-            <a class="btn btn-white" href="connexion.php">Se connecter</a>
-            <a class="btn btn-red" href="quiz.php">Découvrir l'outil</a>
+            <div class="lang-switch" aria-label="<?= htmlspecialchars(t('nav.language')) ?>">
+                <?php foreach (SUPPORTED_LANGUAGES as $code => $label) { ?>
+                    <a href="langue.php?lang=<?= $code ?>&amp;page=<?= urlencode($page) ?>"
+                        <?= getLanguage() === $code ? 'aria-current="true"' : '' ?>
+                        lang="<?= $code ?>"><?= $label ?></a>
+                <?php } ?>
+            </div>
+            <a class="btn btn-white" href="connexion.php"><?= htmlspecialchars(t('nav.login')) ?></a>
+            <a class="btn btn-red" href="quiz.php"><?= htmlspecialchars(t('nav.discover')) ?></a>
         </div>
     </div>
 </header>
+

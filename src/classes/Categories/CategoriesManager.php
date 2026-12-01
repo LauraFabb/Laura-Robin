@@ -53,6 +53,7 @@ class CategoriesManager implements CategoriesManagerInterface {
 
         return $categoriesClassees;
     }
+    
 
     // Aide avec l'IA (n°3)
     private function calculerScore(int $idCategorie, array $profil): int {
