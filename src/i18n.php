@@ -1,18 +1,14 @@
 <?php
 
-// Langue utilisée quand le cookie est absent ou invalide
 const DEFAULT_LANGUAGE = 'fr';
 
-// Langues disponibles : code => libellé affiché dans le sélecteur
+
 const SUPPORTED_LANGUAGES = [
     'fr' => 'FR',
     'en' => 'EN',
 ];
 
-/**
- * Retourne la langue de l'utilisateur, lue dans le cookie `language`.
- * Si le cookie n'existe pas ou contient une valeur inconnue : langue par défaut.
- */
+
 function getLanguage(): string
 {
     $language = $_COOKIE['language'] ?? DEFAULT_LANGUAGE;
@@ -22,10 +18,7 @@ function getLanguage(): string
         : DEFAULT_LANGUAGE;
 }
 
-/**
- * Charge le fichier de traduction d'une langue (une seule fois par requête).
- * Le nom de fichier vient de getLanguage(), qui ne renvoie que des langues autorisées.
- */
+
 function loadTranslations(string $language): array
 {
     static $cache = [];
