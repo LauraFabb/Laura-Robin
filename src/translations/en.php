@@ -114,6 +114,18 @@ return [
     'catalogue.risk.eleve'   => 'High',
     'catalogue.sheet'        => 'View sheet →',
 
+    // Categories (same id as in the categories table)
+    'categorie.1.nom'         => 'Web and mobile development',
+    'categorie.1.description' => 'Design and build websites, web apps and mobile apps, from front-end to back-end.',
+    'categorie.2.nom'         => 'UX/UI Design',
+    'categorie.2.description' => "Understand users' needs and design simple, useful and pleasant interfaces, from user research to mockups.",
+    'categorie.3.nom'         => 'Product Design Management',
+    'categorie.3.description' => 'Lead the design of a digital product and its design team, bridging users, business and technology.',
+    'categorie.4.nom'         => 'E-commerce',
+    'categorie.4.description' => 'Run and grow an online store: product catalogue, shopping experience, digital marketing and sales analysis.',
+    'categorie.5.nom'         => 'Digital project management',
+    'categorie.5.description' => 'Plan, coordinate and deliver digital projects while managing deadlines, budget, team and client relations.',
+
     // About: head
     'about.title'       => 'About',
     'about.description' => 'Discover the FYNJ project and its approach to career guidance in digital jobs.',
