@@ -114,6 +114,18 @@ return [
     'catalogue.risk.eleve'   => 'Élevé',
     'catalogue.sheet'        => 'Voir la fiche →',
 
+    // Catégories (même id que dans la table categories)
+    'categorie.1.nom'         => 'Développement web et mobile',
+    'categorie.1.description' => 'Concevoir et programmer des sites, des applications web et des applications mobiles, du front-end au back-end.',
+    'categorie.2.nom'         => 'UX/UI Design',
+    'categorie.2.description' => 'Comprendre les besoins des utilisateur·trices et concevoir des interfaces simples, utiles et agréables, de la recherche utilisateur à la maquette.',
+    'categorie.3.nom'         => 'Product Design Management',
+    'categorie.3.description' => "Piloter la conception d'un produit numérique et de son équipe de design, en faisant le lien entre utilisateurs, business et technique.",
+    'categorie.4.nom'         => 'E-commerce',
+    'categorie.4.description' => "Gérer et faire grandir une boutique en ligne : catalogue, expérience d'achat, marketing digital et analyse des ventes.",
+    'categorie.5.nom'         => 'Gestion de projet digital',
+    'categorie.5.description' => "Planifier, coordonner et livrer des projets numériques en gérant les délais, le budget, l'équipe et la relation client.",
+
     // À propos : head
     'about.title'       => 'À propos',
     'about.description' => "Découvre le projet FYNJ et son approche de l'orientation dans les métiers du numérique.",

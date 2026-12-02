@@ -54,8 +54,9 @@ $meilleurScore = empty($categories) ? 0 : $categories[0]->getScore();
                     <?php foreach ($categories as $categorie) { ?>
                         <?php
                         $cid          = $categorie->getId();
-                        $nom          = htmlspecialchars($categorie->getNom());
-                        $description  = htmlspecialchars($categorie->getDescription());
+                        // Nom et description traduits dans translations/ (clé selon l'id de la catégorie)
+                        $nom          = te('categorie.' . $cid . '.nom');
+                        $description  = te('categorie.' . $cid . '.description');
                         $score        = $categorie->getScore();
                         $salaire      = htmlspecialchars($categorie->getSalaireFormate());
                         $niveauRisque = $categorie->getNiveauRisqueIa();
