@@ -93,4 +93,73 @@ return [
     'quiz.scale.3'  => 'Neutral',
     'quiz.scale.4'  => 'Somewhat agree',
     'quiz.scale.5'  => 'Strongly agree',
+    'quiz.description'   => 'Take the quiz to discover the digital fields that suit you.',
+    'quiz.error_missing' => 'Please answer question {number}.',
+
+    // Catalogue
+    'catalogue.title'        => 'Catalogue',
+    'catalogue.description'  => 'Digital fields ranked according to your quiz answers.',
+    'catalogue.eyebrow'      => 'Your quiz results',
+    'catalogue.heading'      => 'The fields that suit you',
+    'catalogue.lead'         => 'Here are the job categories ranked according to your answers. The percentage shows how closely each field matches your interests.',
+    'catalogue.retake'       => '↺ Retake the test',
+    'catalogue.notice.title' => 'No field really stands out from your answers.',
+    'catalogue.notice.text'  => "That's okay: browse the sheets below to discover the jobs, or",
+    'catalogue.notice.link'  => 'adjust your answers',
+    'catalogue.compatible'   => '{percent}% match',
+    'catalogue.salary'       => 'Salary',
+    'catalogue.ai_risk'      => 'AI risk',
+    'catalogue.risk.faible'  => 'Low',
+    'catalogue.risk.moyen'   => 'Medium',
+    'catalogue.risk.eleve'   => 'High',
+    'catalogue.sheet'        => 'View sheet →',
+
+    // About: head
+    'about.title'       => 'About',
+    'about.description' => 'Discover the FYNJ project and its approach to career guidance in digital jobs.',
+
+    // About: hero
+    'about.eyebrow'       => 'About FYNJ',
+    'about.heading'       => "Your future doesn't fit in a box.",
+    'about.lead'          => "Find Your Numeric Job helps you explore digital jobs after the Bachelor in Media Engineering. Not to choose for you: to give you the landmarks you're missing.",
+    'about.meta'          => 'Student project / HEIG-VD',
+    'about.panel.eyebrow' => 'Find your numeric job',
+    'about.panel.line1'   => 'Your wishes.',
+    'about.panel.line2'   => 'Your talents.',
+    'about.panel.line3'   => 'Your possibilities.',
+    'about.panel.text'    => 'A starting point, not an imposed destination.',
+
+    // About: starting point
+    'about.start.eyebrow' => 'The starting point',
+    'about.start.title'   => 'One Bachelor, many possible directions.',
+    'about.start.text1'   => 'Design, development, data, marketing… Media engineering opens very different doors. But between a job title and what you actually do day to day, things often remain blurry.',
+    'about.start.text2'   => 'FYNJ connects what you learn, what motivates you and the paths you can explore. The idea: make what comes next clearer, without reducing your path to a single job.',
+
+    // About: approach
+    'about.approach.eyebrow' => 'Our approach',
+    'about.approach.title'   => 'Know yourself better. Choose better.',
+    'about.approach.sub'     => 'Three complementary ways to move your thinking forward.',
+    'about.approach.1.title' => 'Start from you',
+    'about.approach.1.text'  => 'Your wishes, skills and priorities are the starting point. The quiz helps you put words to what matters to you.',
+    'about.approach.2.title' => 'Make jobs readable',
+    'about.approach.2.text'  => 'Compare paths on concrete criteria: salary, creativity, expertise and the impact of AI. Look beyond job titles.',
+    'about.approach.3.title' => 'Take action',
+    'about.approach.3.text'  => 'Keep your favourite paths and build a plan for what comes next: projects to try, skills to develop and paths to explore.',
+
+    // About: commitments
+    'about.commit.eyebrow' => 'Our commitments',
+    'about.commit.title1'  => 'Landmarks,',
+    'about.commit.title2'  => 'not labels.',
+    'about.commit.text'    => 'Your profile evolves. So do your wishes. FYNJ is here to open up possibilities, not to close doors.',
+    'about.commit.1.title' => 'You stay in control',
+    'about.commit.1.text'  => 'A recommendation is a path to explore, never a decision to follow blindly.',
+    'about.commit.2.title' => 'Concrete before jargon',
+    'about.commit.2.text'  => 'Clear, comparable criteria to help you ask the right questions.',
+    'about.commit.3.title' => 'AI, with perspective',
+    'about.commit.3.text'  => 'Understand what AI changes in a job, rather than reducing it to “threatened” or “safe”.',
+
+    // About: final call to action
+    'about.final.title'  => 'Why not start by exploring your possibilities?',
+    'about.final.text'   => 'Your first leads are just a quiz away.',
+    'about.final.button' => '→ Take the quiz · 5 min',
 ];

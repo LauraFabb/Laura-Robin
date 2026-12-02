@@ -63,7 +63,7 @@ class ReponsesManager implements ReponsesManagerInterface {
             $valeur = $reponses[$question->getId()] ?? '';
 
             if (!in_array($valeur, $valeursAcceptees)) {
-                $errors[] = 'Veuillez répondre à la question ' . $question->getOrdre() . '.';
+                $errors[] = t('quiz.error_missing', ['number' => $question->getOrdre()]);
             }
         }
 

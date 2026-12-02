@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../autoloader.php';
+require_once __DIR__ . '/../functions.php';
 
 use Questions\QuestionsManager;
 use Reponses\ReponsesManager;
@@ -36,11 +37,14 @@ $nbQuestions = count($questions);
 $nbReponses = count($reponses);
 ?>
 
-<?php require_once __DIR__ . '/../functions.php'; ?>
-
 <!DOCTYPE html>
-<html lang="fr">
-<?php render('head', ['title' => 'quiz | FYNJ', 'css' => 'quiz']); ?>
+<html lang="<?= getLanguage() ?>">
+
+<?php render('head', [
+    'title'       => t('quiz.title') . ' | FYNJ',
+    'description' => t('quiz.description'),
+    'css'         => 'quiz',
+]); ?>
 
 
 <body>
@@ -50,14 +54,14 @@ $nbReponses = count($reponses);
     <div class="container">
         <!-- HERO -->
         <div class="hero">
-            <h2>Quel domaine du numérique est fait pour toi ?</h2>
-            <p>Réponds aux <?= $nbQuestions ?> affirmations ci-dessous selon ton niveau d'accord. Il n'y a pas de bonne ou de mauvaise réponse : réponds simplement comme tu te sens.</p>
+            <h2><?= te('quiz.heading') ?></h2>
+            <p><?= te('quiz.intro', ['count' => $nbQuestions]) ?></p>
         </div>
 
         <!-- ERREURS -->
         <?php if (!empty($errors)) { ?>
             <div class="error-box">
-                <p><strong>Il manque des réponses :</strong></p>
+                <p><strong><?= te('quiz.errors') ?></strong></p>
                 <ul>
                     <?php foreach ($errors as $error) { ?>
                         <li><?= htmlspecialchars($error) ?></li>
@@ -80,11 +84,11 @@ $nbReponses = count($reponses);
                     $valeurChoisie = $reponses[$qid] ?? 0;
                     ?>
                     <div class="question-card" id="question-<?= $qid ?>">
-                        <span class="question-number">Question <?= $ordre ?> / <?= $nbQuestions ?></span>
+                        <span class="question-number"><?= te('quiz.question', ['number' => $ordre, 'total' => $nbQuestions]) ?></span>
                         <h3 class="question-text"><?= $texte ?></h3>
 
                         <div class="answer-grid">
-                            <?php foreach ($echelle as $valeur => $label) { ?>
+                            <?php foreach (array_keys($echelle) as $valeur) { ?>
                                 <div>
                                     <input
                                         type="radio"
@@ -96,7 +100,7 @@ $nbReponses = count($reponses);
                                         <?= $valeurChoisie == $valeur ? 'checked' : '' ?>>
                                     <label for="q<?= $qid ?>-<?= $valeur ?>" class="answer-card">
                                         <span class="answer-value"><?= $valeur ?></span>
-                                        <span class="answer-label"><?= htmlspecialchars($label) ?></span>
+                                        <span class="answer-label"><?= te('quiz.scale.' . $valeur) ?></span>
                                     </label>
                                 </div>
                             <?php } ?>
@@ -108,7 +112,7 @@ $nbReponses = count($reponses);
             <section class="container">
                 <div class="selection-summary">
                     <button type="submit" class="btn-primary">
-                        Voir mes domaines recommandés →
+                        <?= te('quiz.submit') ?>
                     </button>
                 </div>
             </section>

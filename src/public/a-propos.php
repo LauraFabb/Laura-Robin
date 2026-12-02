@@ -1,8 +1,12 @@
 <?php require_once __DIR__ . '/../functions.php'; ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= getLanguage() ?>">
 
-<?php render('head', ['title' => 'a-propos | FYNJ', 'css' => 'a-propos']); ?>
+<?php render('head', [
+    'title'       => t('about.title') . ' | FYNJ',
+    'description' => t('about.description'),
+    'css'         => 'a-propos',
+]); ?>
 
 <body>
 
@@ -13,16 +17,16 @@
         <section class="hero">
             <div class="wrap">
                 <div>
-                    <p class="eyebrow">À propos de FYNJ</p>
-                    <h1>Ton avenir ne tient pas dans une case.</h1>
-                    <p class="lead">Find Your Numeric Job t'aide à explorer les métiers du numérique après le Bachelor Ingénierie des médias. Pas pour choisir à ta place : pour te donner les repères qui te manquent.</p>
-                    <p class="meta">Projet étudiant / HEIG-VD</p>
+                    <p class="eyebrow"><?= te('about.eyebrow') ?></p>
+                    <h1><?= te('about.heading') ?></h1>
+                    <p class="lead"><?= te('about.lead') ?></p>
+                    <p class="meta"><?= te('about.meta') ?></p>
                 </div>
                 <div class="panel">
-                    <p class="eyebrow">Find your numeric job</p>
-                    <h2>Tes envies.<br>Tes talents.<br>Tes possibles.</h2>
+                    <p class="eyebrow"><?= te('about.panel.eyebrow') ?></p>
+                    <h2><?= te('about.panel.line1') ?><br><?= te('about.panel.line2') ?><br><?= te('about.panel.line3') ?></h2>
                     <hr>
-                    <p>Un point de départ, pas une destination imposée.</p>
+                    <p><?= te('about.panel.text') ?></p>
                 </div>
             </div>
         </section>
@@ -31,12 +35,12 @@
         <section class="start">
             <div class="wrap">
                 <div>
-                    <p class="eyebrow">Le point de départ</p>
-                    <h2>Un Bachelor, plein de directions possibles.</h2>
+                    <p class="eyebrow"><?= te('about.start.eyebrow') ?></p>
+                    <h2><?= te('about.start.title') ?></h2>
                 </div>
                 <div class="txt">
-                    <p>Design, développement, data, marketing… L'ingénierie des médias ouvre des portes très différentes. Mais entre un intitulé de poste et ce qu'on fait vraiment au quotidien, il reste souvent un flou.</p>
-                    <p>FYNJ fait le lien entre ce que tu apprends, ce qui te motive et les pistes que tu peux explorer. L'idée : rendre la suite plus lisible, sans réduire ton parcours à un seul métier.</p>
+                    <p><?= te('about.start.text1') ?></p>
+                    <p><?= te('about.start.text2') ?></p>
                 </div>
             </div>
         </section>
@@ -44,24 +48,24 @@
         <!-- APPROCHE -->
         <section>
             <div class="wrap">
-                <p class="eyebrow">Notre approche</p>
-                <h2>Mieux te connaître. Mieux choisir.</h2>
-                <p class="muted">Trois façons complémentaires de faire avancer la réflexion.</p>
+                <p class="eyebrow"><?= te('about.approach.eyebrow') ?></p>
+                <h2><?= te('about.approach.title') ?></h2>
+                <p class="muted"><?= te('about.approach.sub') ?></p>
                 <div class="steps">
                     <article class="step">
                         <p class="n">01</p>
-                        <h3>Partir de toi</h3>
-                        <p>Tes envies, tes compétences et tes priorités servent de point de départ. Le quiz t'aide à mettre des mots sur ce qui compte pour toi.</p>
+                        <h3><?= te('about.approach.1.title') ?></h3>
+                        <p><?= te('about.approach.1.text') ?></p>
                     </article>
                     <article class="step">
                         <p class="n">02</p>
-                        <h3>Rendre les métiers lisibles</h3>
-                        <p>Compare les pistes sur des critères concrets : salaire, créativité, expertise et impact de l'IA. Va au-delà des intitulés.</p>
+                        <h3><?= te('about.approach.2.title') ?></h3>
+                        <p><?= te('about.approach.2.text') ?></p>
                     </article>
                     <article class="step">
                         <p class="n">03</p>
-                        <h3>Passer à l'action</h3>
-                        <p>Garde tes pistes favorites et construis un plan pour la suite : des projets à essayer, des compétences à développer et des parcours à explorer.</p>
+                        <h3><?= te('about.approach.3.title') ?></h3>
+                        <p><?= te('about.approach.3.text') ?></p>
                     </article>
                 </div>
             </div>
@@ -71,22 +75,22 @@
         <section class="commit">
             <div class="wrap">
                 <div class="intro">
-                    <p class="eyebrow">Nos engagements</p>
-                    <h2>Des repères,<br>pas des étiquettes.</h2>
-                    <p>Ton profil évolue. Tes envies aussi. FYNJ est là pour ouvrir des possibilités, pas pour fermer des portes.</p>
+                    <p class="eyebrow"><?= te('about.commit.eyebrow') ?></p>
+                    <h2><?= te('about.commit.title1') ?><br><?= te('about.commit.title2') ?></h2>
+                    <p><?= te('about.commit.text') ?></p>
                 </div>
                 <dl>
                     <div>
-                        <dt>Tu gardes la main</dt>
-                        <dd>Une recommandation est une piste à explorer, jamais une décision à suivre les yeux fermés.</dd>
+                        <dt><?= te('about.commit.1.title') ?></dt>
+                        <dd><?= te('about.commit.1.text') ?></dd>
                     </div>
                     <div>
-                        <dt>Le concret avant le jargon</dt>
-                        <dd>Des critères compréhensibles et comparables pour t'aider à poser les bonnes questions.</dd>
+                        <dt><?= te('about.commit.2.title') ?></dt>
+                        <dd><?= te('about.commit.2.text') ?></dd>
                     </div>
                     <div>
-                        <dt>L'IA, avec du recul</dt>
-                        <dd>Comprendre ce que l'IA transforme dans un métier, plutôt que le résumer à « menacé » ou « protégé ».</dd>
+                        <dt><?= te('about.commit.3.title') ?></dt>
+                        <dd><?= te('about.commit.3.text') ?></dd>
                     </div>
                 </dl>
             </div>
@@ -95,9 +99,9 @@
         <!-- APPEL À L'ACTION -->
         <div class="final">
             <div class="wrap">
-                <h2>Et si tu commençais par explorer tes possibles ?</h2>
-                <p>Tes premières pistes sont à portée de quiz.</p>
-                <a class="btn btn-black" href="quiz.php">→ Faire le quiz · 5 min</a>
+                <h2><?= te('about.final.title') ?></h2>
+                <p><?= te('about.final.text') ?></p>
+                <a class="btn btn-black" href="quiz.php"><?= te('about.final.button') ?></a>
             </div>
         </div>
     </main>

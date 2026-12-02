@@ -93,4 +93,73 @@ return [
     'quiz.scale.3'  => 'Neutre',
     'quiz.scale.4'  => "Plutôt d'accord",
     'quiz.scale.5'  => "Tout à fait d'accord",
+    'quiz.description'   => 'Réponds au quiz pour découvrir les domaines du numérique qui te correspondent.',
+    'quiz.error_missing' => 'Veuillez répondre à la question {number}.',
+
+    // Catalogue
+    'catalogue.title'        => 'Catalogue',
+    'catalogue.description'  => 'Les domaines du numérique classés selon tes réponses au quiz.',
+    'catalogue.eyebrow'      => 'Résultat de ton quiz',
+    'catalogue.heading'      => 'Les domaines qui te correspondent',
+    'catalogue.lead'         => "Voici les catégories de métiers classées selon tes réponses. Le pourcentage indique à quel point chaque domaine correspond à tes centres d'intérêt.",
+    'catalogue.retake'       => '↺ Refaire le test',
+    'catalogue.notice.title' => 'Aucun domaine ne ressort vraiment de tes réponses.',
+    'catalogue.notice.text'  => "Ce n'est pas grave : parcours les fiches ci-dessous pour découvrir les métiers, ou",
+    'catalogue.notice.link'  => 'ajuste tes réponses',
+    'catalogue.compatible'   => '{percent}% compatible',
+    'catalogue.salary'       => 'Salaire',
+    'catalogue.ai_risk'      => 'Risque IA',
+    'catalogue.risk.faible'  => 'Faible',
+    'catalogue.risk.moyen'   => 'Moyen',
+    'catalogue.risk.eleve'   => 'Élevé',
+    'catalogue.sheet'        => 'Voir la fiche →',
+
+    // À propos : head
+    'about.title'       => 'À propos',
+    'about.description' => "Découvre le projet FYNJ et son approche de l'orientation dans les métiers du numérique.",
+
+    // À propos : hero
+    'about.eyebrow'       => 'À propos de FYNJ',
+    'about.heading'       => 'Ton avenir ne tient pas dans une case.',
+    'about.lead'          => "Find Your Numeric Job t'aide à explorer les métiers du numérique après le Bachelor Ingénierie des médias. Pas pour choisir à ta place : pour te donner les repères qui te manquent.",
+    'about.meta'          => 'Projet étudiant / HEIG-VD',
+    'about.panel.eyebrow' => 'Find your numeric job',
+    'about.panel.line1'   => 'Tes envies.',
+    'about.panel.line2'   => 'Tes talents.',
+    'about.panel.line3'   => 'Tes possibles.',
+    'about.panel.text'    => 'Un point de départ, pas une destination imposée.',
+
+    // À propos : point de départ
+    'about.start.eyebrow' => 'Le point de départ',
+    'about.start.title'   => 'Un Bachelor, plein de directions possibles.',
+    'about.start.text1'   => "Design, développement, data, marketing… L'ingénierie des médias ouvre des portes très différentes. Mais entre un intitulé de poste et ce qu'on fait vraiment au quotidien, il reste souvent un flou.",
+    'about.start.text2'   => "FYNJ fait le lien entre ce que tu apprends, ce qui te motive et les pistes que tu peux explorer. L'idée : rendre la suite plus lisible, sans réduire ton parcours à un seul métier.",
+
+    // À propos : approche
+    'about.approach.eyebrow' => 'Notre approche',
+    'about.approach.title'   => 'Mieux te connaître. Mieux choisir.',
+    'about.approach.sub'     => 'Trois façons complémentaires de faire avancer la réflexion.',
+    'about.approach.1.title' => 'Partir de toi',
+    'about.approach.1.text'  => "Tes envies, tes compétences et tes priorités servent de point de départ. Le quiz t'aide à mettre des mots sur ce qui compte pour toi.",
+    'about.approach.2.title' => 'Rendre les métiers lisibles',
+    'about.approach.2.text'  => "Compare les pistes sur des critères concrets : salaire, créativité, expertise et impact de l'IA. Va au-delà des intitulés.",
+    'about.approach.3.title' => "Passer à l'action",
+    'about.approach.3.text'  => 'Garde tes pistes favorites et construis un plan pour la suite : des projets à essayer, des compétences à développer et des parcours à explorer.',
+
+    // À propos : engagements
+    'about.commit.eyebrow' => 'Nos engagements',
+    'about.commit.title1'  => 'Des repères,',
+    'about.commit.title2'  => 'pas des étiquettes.',
+    'about.commit.text'    => 'Ton profil évolue. Tes envies aussi. FYNJ est là pour ouvrir des possibilités, pas pour fermer des portes.',
+    'about.commit.1.title' => 'Tu gardes la main',
+    'about.commit.1.text'  => 'Une recommandation est une piste à explorer, jamais une décision à suivre les yeux fermés.',
+    'about.commit.2.title' => 'Le concret avant le jargon',
+    'about.commit.2.text'  => "Des critères compréhensibles et comparables pour t'aider à poser les bonnes questions.",
+    'about.commit.3.title' => "L'IA, avec du recul",
+    'about.commit.3.text'  => "Comprendre ce que l'IA transforme dans un métier, plutôt que le résumer à « menacé » ou « protégé ».",
+
+    // À propos : appel à l'action final
+    'about.final.title'  => 'Et si tu commençais par explorer tes possibles ?',
+    'about.final.text'   => 'Tes premières pistes sont à portée de quiz.',
+    'about.final.button' => '→ Faire le quiz · 5 min',
 ];
