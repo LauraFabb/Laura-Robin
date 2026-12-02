@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../autoloader.php';
+require_once __DIR__ . '/../functions.php';
 
 use Categories\CategoriesManager;
 use Reponses\ReponsesManager;
@@ -15,12 +16,14 @@ $categories    = $categoriesManager->getAllClassees($profil);
 $meilleurScore = empty($categories) ? 0 : $categories[0]->getScore();
 ?>
 
-<?php require_once __DIR__ . '/../functions.php'; ?>
-
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= getLanguage() ?>">
 
-<?php render('head', ['title' => 'Catalogue | FYNJ', 'css' => 'catalogue']); ?>
+<?php render('head', [
+    'title'       => t('catalogue.title') . ' | FYNJ',
+    'description' => t('catalogue.description'),
+    'css'         => 'catalogue',
+]); ?>
 
 <body>
 
@@ -30,10 +33,10 @@ $meilleurScore = empty($categories) ? 0 : $categories[0]->getScore();
         <!-- EN-TÊTE DU CATALOGUE -->
         <section class="catalogue-head">
             <div class="wrap">
-                <p class="eyebrow">Résultat de ton quiz</p>
-                <h1>Les domaines qui te correspondent</h1>
-                <p class="lead">Voici les catégories de métiers classées selon tes réponses. Le pourcentage indique à quel point chaque domaine correspond à tes centres d'intérêt.</p>
-                <a class="btn btn-white" href="quiz.php">↺ Refaire le test</a>
+                <p class="eyebrow"><?= te('catalogue.eyebrow') ?></p>
+                <h1><?= te('catalogue.heading') ?></h1>
+                <p class="lead"><?= te('catalogue.lead') ?></p>
+                <a class="btn btn-white" href="quiz.php"><?= te('catalogue.retake') ?></a>
             </div>
         </section>
 
@@ -43,7 +46,7 @@ $meilleurScore = empty($categories) ? 0 : $categories[0]->getScore();
                 <!-- MESSAGE SI AUCUNE CATÉGORIE NE CORRESPOND BIEN -->
                 <?php if ($meilleurScore < 60) { ?>
                     <div class="notice">
-                        <p><strong>Aucun domaine ne ressort vraiment de tes réponses.</strong> Ce n'est pas grave : parcours les fiches ci-dessous pour découvrir les métiers, ou <a href="quiz.php">ajuste tes réponses</a>.</p>
+                        <p><strong><?= te('catalogue.notice.title') ?></strong> <?= te('catalogue.notice.text') ?> <a href="quiz.php"><?= te('catalogue.notice.link') ?></a>.</p>
                     </div>
                 <?php } ?>
 
@@ -56,11 +59,10 @@ $meilleurScore = empty($categories) ? 0 : $categories[0]->getScore();
                         $score        = $categorie->getScore();
                         $salaire      = htmlspecialchars($categorie->getSalaireFormate());
                         $niveauRisque = $categorie->getNiveauRisqueIa();
-                        $texteRisque  = $categorie->getTexteRisqueIa();
                         ?>
                         <article class="categorie-card">
                             <div class="categorie-card__top">
-                                <span class="score"><?= $score ?>% compatible</span>
+                                <span class="score"><?= te('catalogue.compatible', ['percent' => $score]) ?></span>
                             </div>
 
                             <h2 class="categorie-nom"><?= $nom ?></h2>
@@ -73,11 +75,11 @@ $meilleurScore = empty($categories) ? 0 : $categories[0]->getScore();
                             <p class="categorie-desc"><?= $description ?></p>
 
                             <div class="facts">
-                                <div>Salaire<b><?= $salaire ?></b></div>
-                                <div>Risque IA<b class="risque risque--<?= $niveauRisque ?>"><?= $texteRisque ?></b></div>
+                                <div><?= te('catalogue.salary') ?><b><?= $salaire ?></b></div>
+                                <div><?= te('catalogue.ai_risk') ?><b class="risque risque--<?= $niveauRisque ?>"><?= te('catalogue.risk.' . $niveauRisque) ?></b></div>
                             </div>
 
-                            <a class="categorie-link" href="fiche-categorie.php?id=<?= $cid ?>">Voir la fiche →</a>
+                            <a class="categorie-link" href="fiche-categorie.php?id=<?= $cid ?>"><?= te('catalogue.sheet') ?></a>
                         </article>
                     <?php } ?>
                 </div>

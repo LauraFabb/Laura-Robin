@@ -175,3 +175,25 @@ footer a:hover {
     scroll-behavior: auto !important;
   }
 }
+
+/*choix de la langue*/
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.lang-switch a {
+  padding: 4px 8px;
+  border-radius: 6px;
+  opacity: 0.65;
+}
+.lang-switch a:hover {
+  opacity: 1;
+}
+.lang-switch a[aria-current] {
+  opacity: 1;
+  background: var(--lime);
+  color: var(--ink);
+}
