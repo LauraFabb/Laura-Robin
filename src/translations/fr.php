@@ -175,4 +175,26 @@ return [
     'about.final.title'  => 'Et si tu commençais par explorer tes possibles ?',
     'about.final.text'   => 'Tes premières pistes sont à portée de quiz.',
     'about.final.button' => '→ Faire le quiz · 5 min',
+
+
+    // Authentification
+    'auth.register.title'    => 'Créer un compte',
+    'auth.register.submit'   => 'Créer mon compte',
+    'auth.login.title'       => 'Connexion',
+    'auth.login.submit'      => 'Se connecter',
+    'auth.logout'            => 'Se déconnecter',
+    'auth.email'             => 'Adresse e-mail',
+    'auth.password'          => 'Mot de passe',
+    'auth.password_confirm'  => 'Confirmer le mot de passe',
+    'auth.has_account'       => 'Déjà un compte ?',
+    'auth.no_account'        => 'Pas encore de compte ?',
+    'auth.error.email_invalid'     => "L'adresse e-mail n'est pas valide.",
+    'auth.error.password_short'    => 'Le mot de passe doit contenir au moins 8 caractères.',
+    'auth.error.password_mismatch' => 'Les deux mots de passe ne correspondent pas.',
+    'auth.error.email_taken'       => 'Un compte existe déjà avec cette adresse e-mail.',
+    'auth.error.credentials'       => 'E-mail ou mot de passe incorrect.',
+    'auth.error.password_long' => 'Le mot de passe ne doit pas dépasser 72 caractères.',
+    'auth.firstname'         => 'Prénom',
+    'auth.lastname'          => 'Nom',
+    'auth.error.name_invalid' => 'Le prénom et le nom sont obligatoires (100 caractères maximum).'
 ];

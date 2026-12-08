@@ -15,6 +15,7 @@ $links = [
 <header class="nav">
     <div class="wrap">
         <a class="logo" href="index.php"><i>◆</i>FYNJ</a>
+
         <nav aria-label="Navigation principale">
             <ul>
                 <?php foreach ($links as $file => $key) { ?>
@@ -24,6 +25,7 @@ $links = [
                 <?php } ?>
             </ul>
         </nav>
+
         <div class="actions">
             <div class="lang-switch" aria-label="<?= htmlspecialchars(t('nav.language')) ?>">
                 <?php foreach (SUPPORTED_LANGUAGES as $code => $label) { ?>
@@ -41,4 +43,3 @@ $links = [
         </div>
     </div>
 </header>
-
