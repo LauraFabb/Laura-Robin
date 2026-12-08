@@ -197,3 +197,78 @@ footer a:hover {
   background: var(--lime);
   color: var(--ink);
 }
+
+
+/* ── Footer toujours en bas de page (même si la page est courte) ── */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1;
+}
+
+/* ── Formulaires de connexion / inscription ─────────────────── */
+.auth-card {
+  max-width: 420px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+.auth-card h1 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+.form-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.form-field label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.form-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d9dccf;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+.form-field input:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.auth-card .btn {
+  width: 100%;
+  justify-content: center;
+}
+.form-errors {
+  background: #fff0ee;
+  border: 1px solid var(--red);
+  color: #9c120a;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.form-errors ul {
+  list-style: none;
+}
+.auth-switch {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+.auth-switch a {
+  color: var(--red);
+  font-weight: 600;
+}
+.logout-form {
+  display: inline;
+}

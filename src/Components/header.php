@@ -15,6 +15,7 @@ $links = [
 <header class="nav">
     <div class="wrap">
         <a class="logo" href="index.php"><i>◆</i>FYNJ</a>
+
         <nav aria-label="Navigation principale">
             <ul>
                 <?php foreach ($links as $file => $key) { ?>
@@ -24,6 +25,7 @@ $links = [
                 <?php } ?>
             </ul>
         </nav>
+
         <div class="actions">
             <div class="lang-switch" aria-label="<?= htmlspecialchars(t('nav.language')) ?>">
                 <?php foreach (SUPPORTED_LANGUAGES as $code => $label) { ?>
@@ -32,9 +34,16 @@ $links = [
                         lang="<?= $code ?>"><?= $label ?></a>
                 <?php } ?>
             </div>
-            <a class="btn btn-white" href="connexion.php"><?= htmlspecialchars(t('nav.login')) ?></a>
+
+            <?php if (isLoggedIn()) { ?>
+                <form class="logout-form" action="deconnexion.php" method="POST">
+                    <button type="submit" class="btn btn-white"><?= htmlspecialchars(t('auth.logout')) ?></button>
+                </form>
+            <?php } else { ?>
+                <a class="btn btn-white" href="connexion.php"><?= htmlspecialchars(t('nav.login')) ?></a>
+            <?php } ?>
+
             <a class="btn btn-red" href="quiz.php"><?= htmlspecialchars(t('nav.discover')) ?></a>
         </div>
     </div>
 </header>
-

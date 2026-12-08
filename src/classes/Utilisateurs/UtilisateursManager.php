@@ -8,19 +8,19 @@ use PDOException;
 
 class UtilisateursManager
 {
+    private const COLONNES = 'id, prenom, nom, email, mot_de_passe_hash, role, langue';
+
     private PDO $pdo;
 
     public function __construct()
     {
-        // ⚠ À ALIGNER : mets ici EXACTEMENT la même façon d'obtenir la connexion
-        // que dans QuestionsManager::__construct() (ligne 11 de ce fichier).
-        $this->pdo = Database::getConnection();
+        $this->pdo = (new Database())->getPdo();
     }
 
     public function trouverParEmail(string $email): ?Utilisateur
     {
         $stmt = $this->pdo->prepare(
-            'SELECT id, email, mot_de_passe, role FROM utilisateurs WHERE email = :email'
+            'SELECT ' . self::COLONNES . ' FROM utilisateurs WHERE email = :email'
         );
         $stmt->execute([':email' => $this->normaliser($email)]);
 
@@ -30,7 +30,7 @@ class UtilisateursManager
     public function trouverParId(int $id): ?Utilisateur
     {
         $stmt = $this->pdo->prepare(
-            'SELECT id, email, mot_de_passe, role FROM utilisateurs WHERE id = :id'
+            'SELECT ' . self::COLONNES . ' FROM utilisateurs WHERE id = :id'
         );
         $stmt->execute([':id' => $id]);
 
@@ -43,19 +43,29 @@ class UtilisateursManager
     }
 
     /**
-     * Crée un compte et retourne son id, ou null si l'email est déjà pris.
+     * Crée un compte et retourne son id, ou null si le compte n'a pas été créé
+     * (email déjà utilisé, par exemple).
      * Le mot de passe est hashé ici : il n'est jamais stocké en clair.
      */
-    public function creer(string $email, string $motDePasse): ?int
+    public function creer(string $prenom, string $nom, string $email, string $motDePasse, string $langue = 'fr'): ?int
     {
+        // La colonne `langue` est un ENUM('fr','en') : on ne lui envoie rien d'autre
+        if (!in_array($langue, ['fr', 'en'], true)) {
+            $langue = 'fr';
+        }
+
         $stmt = $this->pdo->prepare(
-            'INSERT INTO utilisateurs (email, mot_de_passe) VALUES (:email, :hash)'
+            'INSERT INTO utilisateurs (prenom, nom, email, mot_de_passe_hash, langue)
+             VALUES (:prenom, :nom, :email, :hash, :langue)'
         );
 
         try {
             $stmt->execute([
-                ':email' => $this->normaliser($email),
-                ':hash'  => password_hash($motDePasse, PASSWORD_DEFAULT),
+                ':prenom' => trim($prenom),
+                ':nom'    => trim($nom),
+                ':email'  => $this->normaliser($email),
+                ':hash'   => password_hash($motDePasse, PASSWORD_DEFAULT),
+                ':langue' => $langue,
             ]);
         } catch (PDOException $e) {
             if ($e->getCode() === '23000') { // violation de UNIQUE : email déjà utilisé
@@ -64,7 +74,11 @@ class UtilisateursManager
             throw $e;
         }
 
-        return (int) $this->pdo->lastInsertId();
+        // Si PDO n'est pas en mode "exceptions", un échec ne lève rien mais ne crée aucune ligne :
+        // lastInsertId() vaut alors 0. On ne renvoie un id que s'il est réel.
+        $id = (int) $this->pdo->lastInsertId();
+
+        return $id > 0 ? $id : null;
     }
 
     /** "  Robin@Fynj.CH " et "robin@fynj.ch" doivent être le même compte. */
@@ -81,9 +95,12 @@ class UtilisateursManager
 
         return new Utilisateur(
             (int) $ligne['id'],
+            $ligne['prenom'],
+            $ligne['nom'],
             $ligne['email'],
-            $ligne['mot_de_passe'],
-            $ligne['role']
+            $ligne['mot_de_passe_hash'],
+            $ligne['role'],
+            $ligne['langue']
         );
     }
 }
