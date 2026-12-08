@@ -7,6 +7,7 @@ return [
     'nav.quiz'     => 'Quiz',
     'nav.about'    => 'À propos',
     'nav.login'    => 'Se connecter',
+    'nav.logout'   => 'Se déconnecter',
     'nav.discover' => "Découvrir l'outil",
     'nav.language' => 'Langue',
 

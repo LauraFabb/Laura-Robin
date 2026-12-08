@@ -32,7 +32,11 @@ $links = [
                         lang="<?= $code ?>"><?= $label ?></a>
                 <?php } ?>
             </div>
-            <a class="btn btn-white" href="connexion.php"><?= htmlspecialchars(t('nav.login')) ?></a>
+            <?php if (isset($_SESSION['user_id'])) { ?>
+                <a class="btn btn-white" href="deconnexion.php"><?= htmlspecialchars(t('nav.logout')) ?></a>
+            <?php } else { ?>
+                <a class="btn btn-white" href="connexion.php"><?= htmlspecialchars(t('nav.login')) ?></a>
+            <?php } ?>
             <a class="btn btn-red" href="quiz.php"><?= htmlspecialchars(t('nav.discover')) ?></a>
         </div>
     </div>

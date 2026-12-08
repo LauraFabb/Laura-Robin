@@ -8,8 +8,12 @@ use Reponses\ReponsesManager;
 $categoriesManager = new CategoriesManager();
 $reponsesManager   = new ReponsesManager();
 
-// Temporaire : utilisateur n°1 tant que la connexion n'existe pas
-$idUtilisateur = 1;
+$idUtilisateur = $_SESSION['user_id'] ?? null;
+
+if (!$idUtilisateur) {
+    header('Location: connexion.php');
+    exit();
+}
 
 $profil        = $reponsesManager->getProfil($idUtilisateur);
 $categories    = $categoriesManager->getAllClassees($profil);
