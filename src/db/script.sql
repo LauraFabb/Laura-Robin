@@ -11,6 +11,23 @@ CREATE TABLE utilisateurs (
     date_inscription DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+INSERT INTO utilisateurs (
+    id,
+    prenom,
+    nom,
+    email,
+    mot_de_passe_hash,
+    role
+)
+VALUES (
+    1,
+    'Test',
+    'Quiz',
+    'test@fynj.ch',
+    'compte-de-test-non-connectable',
+    'utilisateur'
+);
+
 CREATE TABLE criteres (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) UNIQUE NOT NULL,
