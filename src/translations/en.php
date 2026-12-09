@@ -196,4 +196,13 @@ return [
     'auth.firstname'         => 'First name',
     'auth.lastname'          => 'Last name',
     'auth.error.name_invalid' => 'First name and last name are required (100 characters maximum).',
+    'admin.add_title'      => 'Admin: add a field',
+    'admin.name'           => 'Name',
+    'admin.description'    => 'Description',
+    'admin.salary_min'     => 'Minimum salary (CHF)',
+    'admin.salary_max'     => 'Maximum salary (CHF)',
+    'admin.ai_risk'        => 'AI risk (1 = low, 5 = high)',
+    'admin.add'            => 'Add',
+    'admin.delete'         => 'Delete',
+    'admin.confirm_delete' => 'Delete this field?',
 ];

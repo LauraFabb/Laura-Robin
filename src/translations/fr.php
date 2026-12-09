@@ -196,5 +196,14 @@ return [
     'auth.error.password_long' => 'Le mot de passe ne doit pas dépasser 72 caractères.',
     'auth.firstname'         => 'Prénom',
     'auth.lastname'          => 'Nom',
-    'auth.error.name_invalid' => 'Le prénom et le nom sont obligatoires (100 caractères maximum).'
+    'auth.error.name_invalid' => 'Le prénom et le nom sont obligatoires (100 caractères maximum).',
+    'admin.add_title'      => 'Admin : ajouter un domaine',
+    'admin.name'           => 'Nom',
+    'admin.description'    => 'Description',
+    'admin.salary_min'     => 'Salaire minimum (CHF)',
+    'admin.salary_max'     => 'Salaire maximum (CHF)',
+    'admin.ai_risk'        => 'Risque IA (1 = faible, 5 = élevé)',
+    'admin.add'            => 'Ajouter',
+    'admin.delete'         => 'Supprimer',
+    'admin.confirm_delete' => 'Supprimer ce domaine ?',
 ];
