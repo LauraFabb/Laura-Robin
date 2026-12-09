@@ -4,7 +4,7 @@ require_once __DIR__ . '/../functions.php';
 
 use Utilisateurs\UtilisateursManager;
 
-// Déjà connecté : pas besoin de créer un compte
+
 if (isLoggedIn()) {
     header('Location: index.php');
     exit;
@@ -25,8 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $motDePasse   = is_string($_POST['mot_de_passe'] ?? null) ? $_POST['mot_de_passe'] : '';
     $confirmation = is_string($_POST['confirmation'] ?? null) ? $_POST['confirmation'] : '';
 
-    // 1. Validation (côté serveur : on ne fait jamais confiance au navigateur)
-    // Limites alignées sur la base : prenom et nom = 100 caractères, email = 150
+
     if ($prenom === '' || $nom === '' || mb_strlen($prenom) > 100 || mb_strlen($nom) > 100) {
         $errors[] = t('auth.error.name_invalid');
     }
@@ -36,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (mb_strlen($motDePasse) < 8) {
         $errors[] = t('auth.error.password_short');
     }
-    // bcrypt ignore tout ce qui dépasse 72 octets : on refuse plutôt que de tronquer en silence
+
     if (strlen($motDePasse) > 72) {
         $errors[] = t('auth.error.password_long');
     }

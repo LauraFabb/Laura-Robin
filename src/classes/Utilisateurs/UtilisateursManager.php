@@ -42,14 +42,10 @@ class UtilisateursManager
         return $this->trouverParEmail($email) !== null;
     }
 
-    /**
-     * Crée un compte et retourne son id, ou null si le compte n'a pas été créé
-     * (email déjà utilisé, par exemple).
-     * Le mot de passe est hashé ici : il n'est jamais stocké en clair.
-     */
+    
     public function creer(string $prenom, string $nom, string $email, string $motDePasse, string $langue = 'fr'): ?int
     {
-        // La colonne `langue` est un ENUM('fr','en') : on ne lui envoie rien d'autre
+
         if (!in_array($langue, ['fr', 'en'], true)) {
             $langue = 'fr';
         }
@@ -81,7 +77,6 @@ class UtilisateursManager
         return $id > 0 ? $id : null;
     }
 
-    /** "  Robin@Fynj.CH " et "robin@fynj.ch" doivent être le même compte. */
     private function normaliser(string $email): string
     {
         return strtolower(trim($email));
