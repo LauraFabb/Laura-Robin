@@ -15,6 +15,33 @@ if (!$idUtilisateur) {
     exit();
 }
 
+// ── Actions admin : ajouter / supprimer une catégorie ───────
+// On vérifie le rôle CÔTÉ SERVEUR : cacher les boutons ne suffit pas,
+// quelqu'un pourrait envoyer le formulaire à la main.
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isAdmin()) {
+    $action = $_POST['action'] ?? '';
+
+    if ($action === 'ajouter') {
+        $nom         = is_string($_POST['nom'] ?? null) ? trim($_POST['nom']) : '';
+        $description = is_string($_POST['description'] ?? null) ? trim($_POST['description']) : '';
+        $salaireMin  = (int) ($_POST['salaire_min'] ?? 0);
+        $salaireMax  = (int) ($_POST['salaire_max'] ?? 0);
+        $risqueIa    = (int) ($_POST['risque_ia'] ?? 0);
+
+        if ($nom !== '' && $description !== '' && $risqueIa >= 1 && $risqueIa <= 5) {
+            $categoriesManager->ajouter($nom, $description, $salaireMin, $salaireMax, $risqueIa);
+        }
+    }
+
+    if ($action === 'supprimer') {
+        $categoriesManager->supprimer((int) ($_POST['id'] ?? 0));
+    }
+
+    // Redirection après le POST : un rechargement de page ne renvoie pas le formulaire
+    header('Location: catalogue.php');
+    exit();
+}
+
 $profil        = $reponsesManager->getProfil($idUtilisateur);
 $categories    = $categoriesManager->getAllClassees($profil);
 $meilleurScore = empty($categories) ? 0 : $categories[0]->getScore();
@@ -54,6 +81,37 @@ $meilleurScore = empty($categories) ? 0 : $categories[0]->getScore();
                     </div>
                 <?php } ?>
 
+                <!-- ZONE ADMIN : visible seulement si le rôle en session est "admin" -->
+                <?php if (isAdmin()) { ?>
+                    <div class="auth-card">
+                        <h2><?= te('admin.add_title') ?></h2>
+                        <form action="catalogue.php" method="POST">
+                            <input type="hidden" name="action" value="ajouter">
+                            <div class="form-field">
+                                <label for="nom"><?= te('admin.name') ?></label>
+                                <input type="text" id="nom" name="nom" maxlength="100" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="description"><?= te('admin.description') ?></label>
+                                <input type="text" id="description" name="description" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="salaire_min"><?= te('admin.salary_min') ?></label>
+                                <input type="number" id="salaire_min" name="salaire_min" min="0" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="salaire_max"><?= te('admin.salary_max') ?></label>
+                                <input type="number" id="salaire_max" name="salaire_max" min="0" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="risque_ia"><?= te('admin.ai_risk') ?></label>
+                                <input type="number" id="risque_ia" name="risque_ia" min="1" max="5" required>
+                            </div>
+                            <button type="submit" class="btn btn-red"><?= te('admin.add') ?></button>
+                        </form>
+                    </div>
+                <?php } ?>
+
                 <div class="categorie-grid">
                     <?php foreach ($categories as $categorie) { ?>
                         <?php
@@ -61,6 +119,11 @@ $meilleurScore = empty($categories) ? 0 : $categories[0]->getScore();
                         // Nom et description traduits dans translations/ (clé selon l'id de la catégorie)
                         $nom          = te('categorie.' . $cid . '.nom');
                         $description  = te('categorie.' . $cid . '.description');
+                        // Catégorie ajoutée par l'admin : pas de traduction, on affiche le texte de la base
+                        if ($nom === 'categorie.' . $cid . '.nom') {
+                            $nom         = htmlspecialchars($categorie->getNom());
+                            $description = htmlspecialchars($categorie->getDescription());
+                        }
                         $score        = $categorie->getScore();
                         $salaire      = htmlspecialchars($categorie->getSalaireFormate());
                         $niveauRisque = $categorie->getNiveauRisqueIa();
@@ -85,6 +148,14 @@ $meilleurScore = empty($categories) ? 0 : $categories[0]->getScore();
                             </div>
 
                             <a class="categorie-link" href="fiche-categorie.php?id=<?= $cid ?>"><?= te('catalogue.sheet') ?></a>
+
+                            <?php if (isAdmin()) { ?>
+                                <form action="catalogue.php" method="POST" onsubmit="return confirm('<?= te('admin.confirm_delete') ?>');">
+                                    <input type="hidden" name="action" value="supprimer">
+                                    <input type="hidden" name="id" value="<?= $cid ?>">
+                                    <button type="submit" class="btn btn-red"><?= te('admin.delete') ?></button>
+                                </form>
+                            <?php } ?>
                         </article>
                     <?php } ?>
                 </div>

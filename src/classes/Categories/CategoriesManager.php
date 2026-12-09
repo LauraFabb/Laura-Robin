@@ -55,6 +55,28 @@ class CategoriesManager implements CategoriesManagerInterface {
     }
     
 
+    // ── Admin : ajouter une catégorie ─────────────────────────
+    public function ajouter(string $nom, string $description, int $salaireMin, int $salaireMax, int $risqueIa): void {
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO categories (nom, description, salaire_min, salaire_max, risque_ia)
+             VALUES (:nom, :description, :salaire_min, :salaire_max, :risque_ia)'
+        );
+        $stmt->execute([
+            ':nom'         => $nom,
+            ':description' => $description,
+            ':salaire_min' => $salaireMin,
+            ':salaire_max' => $salaireMax,
+            ':risque_ia'   => $risqueIa,
+        ]);
+    }
+
+    // ── Admin : supprimer une catégorie ───────────────────────
+    // ON DELETE CASCADE (script.sql) supprime aussi ses métiers, conseils, favoris...
+    public function supprimer(int $id): void {
+        $stmt = $this->pdo->prepare('DELETE FROM categories WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+    }
+
     // Aide avec l'IA (n°3)
     private function calculerScore(int $idCategorie, array $profil): int {
         $stmt = $this->pdo->prepare('SELECT id_critere, valeur FROM valeurs_criteres WHERE id_categorie = :id');
