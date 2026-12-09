@@ -34,11 +34,15 @@ $links = [
                         lang="<?= $code ?>"><?= $label ?></a>
                 <?php } ?>
             </div>
-            <?php if (isset($_SESSION['user_id'])) { ?>
-                <a class="btn btn-white" href="deconnexion.php"><?= htmlspecialchars(t('nav.logout')) ?></a>
+
+            <?php if (isLoggedIn()) { ?>
+                <form class="logout-form" action="deconnexion.php" method="POST">
+                    <button type="submit" class="btn btn-white"><?= htmlspecialchars(t('auth.logout')) ?></button>
+                </form>
             <?php } else { ?>
                 <a class="btn btn-white" href="connexion.php"><?= htmlspecialchars(t('nav.login')) ?></a>
             <?php } ?>
+
             <a class="btn btn-red" href="quiz.php"><?= htmlspecialchars(t('nav.discover')) ?></a>
         </div>
     </div>
