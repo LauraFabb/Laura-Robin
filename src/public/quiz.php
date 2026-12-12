@@ -5,6 +5,9 @@ require_once __DIR__ . '/../functions.php';
 use Questions\QuestionsManager;
 use Reponses\ReponsesManager;
 
+use Categories\CategoriesManager;
+use Utilisateurs\UtilisateursManager;
+
 $questionsManager = new QuestionsManager();
 $reponsesManager  = new ReponsesManager();
 
@@ -32,6 +35,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         $reponsesManager->enregistrer($idUtilisateur, $reponsesValides);
+        $utilisateur = (new UtilisateursManager())->trouverParId($idUtilisateur);
+        $categories  = (new CategoriesManager())->getAllClassees($reponsesManager->getProfil($idUtilisateur));
+
+        $liste = '';
+        foreach (array_slice($categories, 0, 3) as $categorie) {
+            $liste .= "- {$categorie->getNom()} ({$categorie->getScore()} %)\n";
+        }
+
+        $message = "Bonjour {$utilisateur->getPrenom()},
+
+Voici les catégories qui te correspondent le mieux :
+{$liste}
+Retrouve tous tes résultats sur FYNJ : " . lienSite('catalogue.php');
+
+        envoyerMail($utilisateur->getEmail(), $utilisateur->getPrenom() . ' ' . $utilisateur->getNom(), "Ton résultat du quiz FYNJ", $message);
+
+        
         header('Location: catalogue.php');
         exit;
     }

@@ -19,3 +19,6 @@ src/config.php
 
 # Fichiers préparés pour l'envoi sur Infomaniak (contient le mot de passe)
 a-envoyer-sur-infomaniak/
+
+# Configuration des e-mails (contient le mot de passe)
+src/config/mail.ini
