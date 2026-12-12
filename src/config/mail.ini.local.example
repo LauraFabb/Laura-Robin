@@ -5,3 +5,5 @@ username = ""
 password = ""
 from_email = "no-reply@mailpit.localhost"
 from_name = "FYNJ"
+
+site_url = "http://localhost:8080/src/public"

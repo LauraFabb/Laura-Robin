@@ -5,3 +5,5 @@ username = "ton-adresse@ton-domaine.ch"
 password = "************"
 from_email = "ton-adresse@ton-domaine.ch"
 from_name = "FYNJ"
+
+site_url = "https://FYNJ.ch"

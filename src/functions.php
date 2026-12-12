@@ -67,3 +67,8 @@ function envoyerMail(string $destinataireEmail, string $destinataireNom, string 
         return false;
     }
 }
+function lienSite(string $page): string {
+    $config = parse_ini_file(__DIR__ . '/config/mail.ini');
+
+    return rtrim($config['site_url'] ?? '', '/') . '/' . $page;
+}
