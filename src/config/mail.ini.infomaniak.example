@@ -1,0 +1,7 @@
+host = "mail.infomaniak.com"
+port = 465
+authentication = true
+username = "ton-adresse@ton-domaine.ch"
+password = "************"
+from_email = "ton-adresse@ton-domaine.ch"
+from_name = "FYNJ"
