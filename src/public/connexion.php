@@ -67,6 +67,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <button type="submit" class="btn btn-red"><?= te('auth.login.submit') ?></button>
                     </form>
 
+                    <p class="auth-switch"><a href="mot-de-passe-oublie.php"><?= te('auth.forgot.link') ?></a></p>
+                    
                     <p class="auth-switch"><?= te('auth.no_account') ?> <a href="inscription.php"><?= te('auth.register.submit') ?></a></p>
                 </div>
             </div>

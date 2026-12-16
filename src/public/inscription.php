@@ -50,7 +50,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($id === null) {
             $errors[] = t('auth.error.email_taken');
         } else {
+            // Mail de confirmation d'inscription
+            $message = "Bonjour {$prenom},
+
+Ton compte FYNJ a bien été créé avec l'adresse {$email}.
+
+À bientôt sur FYNJ !";
+            envoyerMail($email, "{$prenom} {$nom}", "Bienvenue sur FYNJ", $message);
+
             // 3. Connexion automatique puis redirection
+            login($utilisateursManager->trouverParId($id));
+            // 3. Connexion automatique puis redirection
+
             login($utilisateursManager->trouverParId($id));
             header('Location: quiz.php');
             exit;

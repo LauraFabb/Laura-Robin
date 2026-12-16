@@ -76,6 +76,55 @@ class UtilisateursManager
 
         return $id > 0 ? $id : null;
     }
+        // ── Mot de passe oublié ─────────────────────────────────
+
+    /** Crée un token valable 1 heure et renvoie sa version en clair (pour le lien du mail). */
+    public function creerReinitialisation(int $idUtilisateur): string {
+        $token = bin2hex(random_bytes(32));
+
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO reinitialisations_mdp (id_utilisateur, token_hash, date_expiration)
+             VALUES (:id, :hash, DATE_ADD(NOW(), INTERVAL 1 HOUR))'
+        );
+        $stmt->execute([
+            ':id'   => $idUtilisateur,
+            ':hash' => hash('sha256', $token), // on ne stocke jamais le token en clair
+        ]);
+
+        return $token;
+    }
+
+    /** Renvoie l'id de l'utilisateur si le token est valide (pas expiré, pas déjà utilisé). */
+    public function trouverIdParToken(string $token): ?int {
+        $stmt = $this->pdo->prepare(
+            'SELECT id_utilisateur FROM reinitialisations_mdp
+             WHERE token_hash = :hash AND date_utilisation IS NULL AND date_expiration > NOW()'
+        );
+        $stmt->execute([':hash' => hash('sha256', $token)]);
+        $id = $stmt->fetchColumn();
+
+        return $id === false ? null : (int) $id;
+    }
+
+    /** Change le mot de passe et marque le token comme utilisé. */
+    public function changerMotDePasse(string $token, string $motDePasse): bool {
+        $id = $this->trouverIdParToken($token);
+
+        if ($id === null) {
+            return false;
+        }
+
+        $stmt = $this->pdo->prepare('UPDATE utilisateurs SET mot_de_passe_hash = :hash WHERE id = :id');
+        $stmt->execute([
+            ':hash' => password_hash($motDePasse, PASSWORD_DEFAULT),
+            ':id'   => $id,
+        ]);
+
+        $stmt = $this->pdo->prepare('UPDATE reinitialisations_mdp SET date_utilisation = NOW() WHERE token_hash = :hash');
+        $stmt->execute([':hash' => hash('sha256', $token)]);
+
+        return true;
+    }
 
     private function normaliser(string $email): string
     {
