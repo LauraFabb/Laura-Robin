@@ -38,7 +38,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $nbQuestions = count($questions);
-$nbReponses = count($reponses);
 ?>
 
 <!DOCTYPE html>
@@ -55,7 +54,7 @@ $nbReponses = count($reponses);
 
     <?php render('header', ['current' => 'quiz.php']); ?>
 
-    <div class="container">
+    <div class="wrap">
         <!-- HERO -->
         <div class="hero">
             <h2><?= te('quiz.heading') ?></h2>
@@ -64,7 +63,7 @@ $nbReponses = count($reponses);
 
         <!-- ERREURS -->
         <?php if (!empty($errors)) { ?>
-            <div class="error-box">
+            <div class="form-errors">
                 <p><strong><?= te('quiz.errors') ?></strong></p>
                 <ul>
                     <?php foreach ($errors as $error) { ?>
@@ -78,7 +77,7 @@ $nbReponses = count($reponses);
     <main class="main">
         <form action="quiz.php" method="POST" id="quiz-form">
 
-            <section class="container question-list">
+            <section class="wrap question-list">
                 <?php foreach ($questions as $question) { ?>
                     <?php
                     $qid   = $question->getId();
@@ -113,9 +112,9 @@ $nbReponses = count($reponses);
                 <?php } ?>
             </section>
 
-            <section class="container">
+            <section class="wrap">
                 <div class="selection-summary">
-                    <button type="submit" class="btn-primary">
+                    <button type="submit" class="btn btn-red">
                         <?= te('quiz.submit') ?>
                     </button>
                 </div>
